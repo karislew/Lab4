@@ -3,7 +3,7 @@
 // 
 // Implementation for linked list.
 //
-// <Author>
+// <Karis Lewis>
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -11,6 +11,8 @@
 
 #include "list.h"
 
+//allocates and initializes a new list 
+//returns a pointer to the new list 
 list_t *list_alloc() { 
    //creates memory for list structure and return it
   list_t* mylist =  (list_t *) malloc(sizeof(list_t));
@@ -19,7 +21,7 @@ list_t *list_alloc() {
   return mylist;
  
 }
-
+//frees all nodes in the list and sets head to NULL
 void list_free(list_t *l) {
   node_t *t = l->head;
   node_t *next;
@@ -35,6 +37,7 @@ void list_free(list_t *l) {
   l->head=NULL;
 }
 
+//prints all values in the list to stdout
 void list_print(list_t *l) {
     node_t *cur;
   //current (sets to head)
@@ -48,6 +51,8 @@ void list_print(list_t *l) {
   }
 }
 
+//converts list to a string representation 
+//returns a malloc string that should be freed by the caller
 char * listToString(list_t *l) {
   char* buf = (char *) malloc(sizeof(char) * 10024);
   char tbuf[20];
@@ -62,6 +67,8 @@ char * listToString(list_t *l) {
   return buf;
 }
 
+//returns the number of elemnts in the list 
+//returns -1 if the list is null
 int list_length(list_t *l) {
   int count = 0; 
   node_t *cur_node = l->head;
@@ -72,6 +79,7 @@ int list_length(list_t *l) {
   return((l==NULL)? -1:count);
 }
 
+//adds a new elemnts to the back of the list 
 void list_add_to_back(list_t *l, elem value) {
   node_t *cur_node = (node_t *) getNode(value);
   node_t *t = l->head;
@@ -89,7 +97,7 @@ void list_add_to_back(list_t *l, elem value) {
 
 }
 
-
+//adds a new element to the front of the list
 void list_add_to_front(list_t *l, elem value) {
 
     //creates new code 
@@ -106,6 +114,7 @@ void list_add_to_front(list_t *l, elem value) {
      l->head = cur_node;
 }
 
+//allocates a new nod with given value
 node_t * getNode(elem value) {
   node_t *mynode;
 
@@ -116,6 +125,8 @@ node_t * getNode(elem value) {
   return mynode;
 }
 
+//adds a new elemnt at the given index 
+//does nothing if the list is null or index <1
 void list_add_at_index(list_t *l, elem value, int index) {
   node_t *cur_node = (node_t *) getNode(value);
   //checking cases
@@ -148,6 +159,8 @@ void list_add_at_index(list_t *l, elem value, int index) {
   t->next= cur_node;
 }
 
+//removes and turns the value at the back of the lsit 
+//returns -1 if the list is empty of null
 elem list_remove_from_back(list_t *l) { 
   node_t *t =l->head; 
   if(l==NULL || l->head==NULL){
@@ -171,6 +184,9 @@ elem list_remove_from_back(list_t *l) {
   return value;
   
   }
+
+//removes and returns the value at the front of the list 
+//returns -1 if the list is empty or null 
 elem list_remove_from_front(list_t *l) { 
   node_t *t= l->head;
   if(l==NULL || l->head==NULL){
@@ -184,6 +200,9 @@ elem list_remove_from_front(list_t *l) {
   free(t);
   return value;
   }
+
+//removes and reeturns the valye at the given index
+//returns -1 if the index is invalid 
 elem list_remove_at_index(list_t *l, int index) { 
   node_t *t = l->head; 
   if(l==NULL || l->head ==NULL || index<0){
@@ -215,6 +234,7 @@ elem list_remove_at_index(list_t *l, int index) {
 
  }
 
+//returns true if value exists in the list, false otherwise
 bool list_is_in(list_t *l, elem value) { 
   if(l==NULL) return false;
   node_t *t = l->head;
@@ -227,6 +247,8 @@ bool list_is_in(list_t *l, elem value) {
   }
   return false;
  }
+//returns the value at the index 
+//returns -1 if index is invalid 
 elem list_get_elem_at(list_t *l, int index) { 
   if(l==NULL|| l->head==NULL||index<1){
     return -1;
@@ -244,6 +266,8 @@ elem list_get_elem_at(list_t *l, int index) {
   }
   return -1;
  }
+//returns the index of the first occurrence of value
+//returns -1 if value is not found  
 int list_get_index_of(list_t *l, elem value) { 
   if(l==NULL|| l->head==NULL){
     return -1;

@@ -44,20 +44,26 @@ int main(int argc, char const* argv[])
 
     mylist = list_alloc();  // create the list
 
+    //continously recieves commands from the client 
+    //performs the linked list operations, and sends a response
     while(1){
         // recvs messages from client socket 
         n = recv(clientSocket, buf, sizeof(buf), 0);
 				buf[n] = '\0';
 
         if(n > 0){
+          //tokenize command 
             token = strtok(buf, " ");
-    
+
+            //handle commands 
 						if(strcmp(token,"exit") == 0){
+              //free list memory
 							  list_free(mylist);
 							  exit(1);
 						}
 						else if(strcmp(token,"get_length") == 0){
 								// Make a Call
+                //return list length
 								val = list_length(mylist);
 								sprintf(sbuf,"%s%d", "Length = ", val);
 						}
@@ -66,6 +72,7 @@ int main(int argc, char const* argv[])
 								val = atoi(token);
 								// Make a Call
 								sprintf(sbuf,"%s%d", ACK, val);
+                //add value to the front 
 								list_add_to_front(mylist,val);
 						}
 						else if(strcmp(token,"remove_position") == 0){
@@ -82,6 +89,7 @@ int main(int argc, char const* argv[])
             else if(strcmp(token,"add_back")==0){
               token = strtok(NULL,"");
               val = atoi(token);
+              //add value to the back
               list_add_to_back(mylist,val);
               sprintf(sbuf,"%s%d", ACK, val);
             }
@@ -90,6 +98,7 @@ int main(int argc, char const* argv[])
               idx = atoi(token);
               token = strtok(NULL," ");
               val = atoi(token);
+              //value insert to index
               list_add_at_index(mylist,val,idx);
               sprintf(sbuf,"%s %d %d",ACK,val,idx);
             }
@@ -124,6 +133,7 @@ int main(int argc, char const* argv[])
         }
 				memset(buf, '\0', 1024);
     }
+    //close client and server sockets 
     close(clientSocket);
     close(servSockD);
   
